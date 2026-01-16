@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026년 운세</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX compilation in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;700;900&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .whitespace-pre-line { white-space: pre-line; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        const fortuneData = [
+            {
+                "author": "KK",
+                "psychological_fortune": {
+                "year_theme": "강렬한 추진력을 정교한 시스템으로 안착시키는 '전략적 도약'의 해",
+                "relationship_advice": "사회적 유대가 깊어지는 시기이나, 강한 추진력이 주변에 압박을 줄 수 있으니 핵심 인맥과의 '질적 연대'에 집중하세요.",
+                "career_luck": "개척가 기질이 화(Fire) 기운과 만나 폭발적인 시너지를 냅니다. 새로운 프로젝트 확장이 활발하며 주도권을 잡게 될 것입니다.",
+                "money": "큰 자산의 흐름이 예상됩니다. 감정이 아닌 논리에 기반한 포트폴리오를 유지한다면 불의 기운이 재물을 단단히 제련할 것입니다.",
+                "health": "내면 엔진 과열로 인한 불면을 주의하세요. 정적인 명상이나 숲길 산책으로 심리적 온도를 낮추는 관리가 필요합니다.",
+                "caution": "병오년의 조급함이 당신의 인내력과 충돌할 수 있으니, 속도보다는 방향을 점검하는 여유가 필요합니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 88, "HA": 62, "RD": 72, "P": 94, "SD": 88, "C": 65, "ST": 45 },
+                "mechanical_keywords": ["고위험 성취 동기", "불안의 구조적 통제", "압도적 인내력"],
+                "analysis_summary": "높은 자극추구(NS)로 과감한 투자와 변화를 시도하며, 그 과정에서 발생하는 기질적 불안(HA)을 매우 높은 인내력(P)과 자율성(SD)으로 억누르며 성과를 냅니다. 불안을 회피하기보다 '공부'와 '논리'라는 방어기제를 통해 자산화하는 전형적인 자수성가형 역동을 보입니다."
+                }
+            },
+            {
+                "author": "Sejin Songrami",
+                "psychological_fortune": {
+                "year_theme": "감정의 파동을 예술적 영감으로 승화시키는 '찬란한 공명'의 해",
+                "relationship_advice": "사회적 민감성이 극대화되어 관계의 열기가 뜨겁습니다. 적절한 심리적 거리를 유지할 때 당신의 따뜻함이 더 빛납니다.",
+                "career_luck": "창의적인 직관이 빛을 발하는 해입니다. 당신의 섬세한 기록과 글쓰기가 많은 이들에게 큰 울림과 위로를 주게 될 것입니다.",
+                "money": "물질적 성취보다는 가치 있는 활동을 통한 간접적 풍요가 따릅니다. 무리한 투자보다는 내실을 기하는 것이 길합니다.",
+                "health": "감정의 과부하가 신체 증상으로 나타나기 쉽습니다. 충분한 수분 섭취와 습도 조절을 통해 신체의 열기를 식해주세요.",
+                "caution": "타인의 감정에 매몰되지 않도록 스스로를 돌보는 '정서적 방어선'을 구축하는 것이 가장 중요합니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 45, "HA": 92, "RD": 96, "P": 52, "SD": 48, "C": 92, "ST": 78 },
+                "mechanical_keywords": ["정서적 초민감성", "관계적 신체화", "예술적 승화"],
+                "analysis_summary": "사회적 민감성(RD)과 연대감(C)이 극도로 높아 타인의 에너지를 여과 없이 흡수합니다. 높은 위험회피(HA)가 갈등 상황에서 스트레스를 신체 증상으로 유발하지만, 이를 자기초월(ST)적인 글쓰기와 성찰로 치유하며 내면의 질서를 찾아가는 예술가적 기질이 강합니다."
+                }
+            },
+            {
+                "author": "YH",
+                "psychological_fortune": {
+                "year_theme": "지적 독립성을 바탕으로 미래의 지도를 그리는 '비전의 확장'의 해",
+                "relationship_advice": "지적 자극을 주고받는 파트너와의 협력이 좋습니다. 감정적 소모전보다는 효율적인 정보 공유가 관계를 윤택하게 합니다.",
+                "career_luck": "두려움 없는 탐구심이 화(Fire)의 에너지를 타고 비즈니스 개척으로 이어집니다. 업계의 트렌드를 선도하는 위치에 서게 됩니다.",
+                "money": "시스템 구축과 기술적 성취가 재정적 안정으로 연결됩니다. 미래 가치에 대한 투자가 큰 결실을 맺는 시기입니다.",
+                "health": "활동량이 급격히 늘어나 에너지가 고갈될 수 있습니다. 규칙적인 수면과 고른 영양 섭취로 기본 체력을 안배하세요.",
+                "caution": "낮은 위험회피 기질로 인해 세부적인 리스크를 간과할 수 있으니, 실행 전 '최악의 시나리오'를 한 번 더 점검하세요."
+                },
+                "tci": {
+                "tci_scores": { "NS": 85, "HA": 38, "RD": 62, "P": 82, "SD": 94, "C": 58, "ST": 70 },
+                "mechanical_keywords": ["전략적 개척가", "지적 독립성", "효율 중심적 사고"],
+                "analysis_summary": "새로운 기술과 비즈니스 기회에 대한 탐구심(NS)이 매우 높고 실패에 대한 두려움(HA)은 낮습니다. 높은 자율성(SD)을 바탕으로 외부의 인정보다는 지적 성취와 시스템 구축에서 보상을 얻으며, 미래 지향적인 관점에서 자신의 환경을 주도적으로 설계합니다."
+                }
+            },
+            {
+                "author": "김나연",
+                "psychological_fortune": {
+                "year_theme": "다정한 연대 속에서 일상의 작은 기적을 만드는 '회복과 성장'의 해",
+                "relationship_advice": "주변 사람들과의 조화가 완벽합니다. 당신의 다정한 리더십이 공동체 내에서 빛을 발하며 든든한 지지망이 형성됩니다.",
+                "career_luck": "꾸준한 루틴이 성과로 증명되는 해입니다. 조급해하지 않아도 당신의 성실함이 화(Fire)의 기운을 받아 널리 알려집니다.",
+                "money": "안정적인 흐름 속에서 조금씩 자산이 늘어납니다. 지인을 통한 정보보다는 본인의 주도적 관리가 행운을 부릅니다.",
+                "health": "정서적 안정이 건강으로 직결됩니다. 요가나 필라테스처럼 흐름을 중시하는 운동이 병오년의 기운과 잘 맞습니다.",
+                "caution": "타인을 챙기느라 자신의 루틴을 놓칠 수 있으니 '나만의 시간'을 우선순위에 두시기 바랍니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 62, "HA": 58, "RD": 88, "P": 75, "SD": 80, "C": 85, "ST": 55 },
+                "mechanical_keywords": ["일상의 루틴화", "회복탄력성", "정서적 지지"],
+                "analysis_summary": "사람들과의 연결(RD)과 조화(C)를 중시하며, 일상의 작은 성공(루틴)을 통해 기질적 불안을 관리합니다. 자율성(SD)이 발달하여 스스로를 돌보는 능력이 뛰어나며, 따뜻한 대인관계를 기반으로 안정적인 성장을 추구하는 유형입니다."
+                }
+            },
+            {
+                "author": "김탁희",
+                "psychological_fortune": {
+                "year_theme": "지식의 체계를 세워 세상을 밝히는 '지혜의 전파'의 해",
+                "relationship_advice": "정보를 공유하고 가르치는 과정에서 깊은 유대가 형성됩니다. 당신의 논리적인 조언이 누군가에게는 구원의 빛이 됩니다.",
+                "career_luck": "전문성이 한 단계 도약하는 해입니다. 복잡한 이론을 실무에 적용하여 시스템을 완성하는 과정에서 큰 명성을 얻게 됩니다.",
+                "money": "지적 재산권이나 전문 기술을 통한 수익이 기대됩니다. 장기적인 관점에서의 저축과 투자가 운의 흐름을 안정시킵니다.",
+                "health": "모니터 앞에서의 시간이 길어져 거북목이나 눈의 피로가 우려됩니다. 주기적인 스트레칭과 안구 휴식이 필수입니다.",
+                "caution": "논리적 완결성에 집착하여 소통의 유연함을 잃지 않도록 부드러운 화법을 견지하는 것이 좋습니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 68, "HA": 45, "RD": 55, "P": 88, "SD": 90, "C": 62, "ST": 40 },
+                "mechanical_keywords": ["논리적 체계화", "지식 공유 동기", "전문가적 자긍심"],
+                "analysis_summary": "복잡한 정보(IT 등)를 구조화하여 전달하는 과정에서 큰 효능감을 느낍니다. 인내력(P)과 자율성(SD)이 매우 높아 꾸준히 기본기를 다지는 데 능하며, 감정적 호소보다는 명확한 사실과 논리를 통해 세상과 소통하는 것을 선호합니다."
+                }
+            },
+            {
+                "author": "모상필",
+                "psychological_fortune": {
+                "year_theme": "현장의 열기를 주도하며 실행력을 극대화하는 '활동의 정점'의 해",
+                "relationship_advice": "사람들을 모으고 활력을 불어넣는 중심 인물이 됩니다. 당신의 에너지가 팀의 사기를 높이고 갈등을 녹이는 용광로 역할을 합니다.",
+                "career_luck": "책상 앞보다는 현장에서의 승부가 좋습니다. 병오년의 역동성이 당신의 실행력과 만나 실질적인 사업 성과로 직결됩니다.",
+                "money": "공격적인 투자가 성과를 내는 시기입니다. 하지만 독단적인 결정보다는 전문가의 조언을 한 번 더 거치는 것이 안전합니다.",
+                "health": "넘치는 에너지를 발산할 분출구가 필요합니다. 고강도 운동이나 스포츠 활동을 통해 체내 열기를 건강하게 배출하세요.",
+                "caution": "자극 추구가 과해져 불필요한 마찰을 빚을 수 있으니, 협력자들의 속도에 맞춰주는 배려가 필요합니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 82, "HA": 50, "RD": 78, "P": 70, "SD": 75, "C": 82, "ST": 50 },
+                "mechanical_keywords": ["경험 중심적 리더", "실행 우위", "공동체 의식"],
+                "analysis_summary": "이론보다는 현장에서의 경험과 실행(NS)을 중시하며, 사람들을 모으고 활력을 불어넣는 사회적 기술(RD, C)이 뛰어납니다. 적절한 자율성(SD)을 바탕으로 조직 내에서 실질적인 변화를 이끌어내는 활동가적 면모가 두드러집니다."
+                }
+            },
+            {
+                "author": "박소영",
+                "psychological_fortune": {
+                "year_theme": "영적인 성찰과 심미적 감수성이 조화를 이루는 '영감의 발현'의 해",
+                "relationship_advice": "깊은 공감을 기반으로 한 영혼의 동반자를 만나게 됩니다. 겉치레보다는 마음의 본질을 나누는 관계에서 위안을 얻습니다.",
+                "career_luck": "직관과 예술적 재능이 화(Fire)의 열정과 만납니다. 남들이 보지 못하는 가치를 찾아내어 콘텐츠화할 때 큰 반응이 옵니다.",
+                "money": "돈을 쫓기보다 가치를 쫓을 때 재물이 따라오는 형국입니다. 기부나 나눔 활동이 오히려 더 큰 풍요로 되돌아옵니다.",
+                "health": "심리적 민감성이 높아지니 조용한 공간에서의 휴식이 보약입니다. 차를 마시거나 시를 읽는 시간이 건강을 지켜줍니다.",
+                "caution": "현실적인 감각을 놓칠 수 있으니, 영감의 기록과 함께 경제적인 지표도 주기적으로 확인하세요."
+                },
+                "tci": {
+                "tci_scores": { "NS": 55, "HA": 78, "RD": 90, "P": 60, "SD": 55, "C": 88, "ST": 85 },
+                "mechanical_keywords": ["심미적 감수성", "공감적 수용", "영성적 탐구"],
+                "analysis_summary": "세상의 아름다움과 타인의 아픔에 깊이 공명하는 기질입니다. 위험회피(HA)가 다소 높으나 이를 자기초월(ST)적인 가치 추구로 승화시키며, 관계 속에서 의미를 찾을 때 가장 큰 심리적 안정감을 느끼는 이타주의적 성향을 보입니다."
+                }
+            },
+            {
+                "author": "심혁주",
+                "psychological_fortune": {
+                "year_theme": "고독한 몰입 끝에 완성되는 '장인의 위대함'을 보여주는 해",
+                "relationship_advice": "많은 사람보다는 뜻이 통하는 소수와의 깊은 교류가 유익합니다. 당신의 진심은 말보다 결과물로 전달될 것입니다.",
+                "career_luck": "한 우물을 판 노력이 드디어 임계점을 돌파합니다. 병오년의 화 기운이 당신의 기술을 단단한 검으로 제련해낼 것입니다.",
+                "money": "성실함의 대가로 실질적인 보상이 주어집니다. 화려한 재테크보다는 본업의 가치를 높이는 것이 최고의 투자입니다.",
+                "health": "과도한 집중으로 인해 어깨나 허리 건강이 위협받을 수 있습니다. 바른 자세 유지와 규칙적인 운동을 병행하세요.",
+                "caution": "사회적 고립이 길어질 수 있으니 가끔은 세상 밖으로 나와 타인의 시각을 수용하는 환기가 필요합니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 50, "HA": 65, "RD": 48, "P": 95, "SD": 85, "C": 60, "ST": 45 },
+                "mechanical_keywords": ["장인 정신", "고독한 몰입", "실무적 완결성"],
+                "analysis_summary": "사회적 보상(RD)에 크게 연연하지 않고 자신이 정한 과업에 무섭게 몰입하는 인내력(P)이 핵심입니다. 신중한 기질(HA)을 가졌으나 높은 자율성(SD)을 통해 기술적 난제를 해결하며 스스로의 가치를 증명하는 독립적 전문가 유형입니다."
+                }
+            },
+            {
+                "author": "양지혜",
+                "psychological_fortune": {
+                "year_theme": "긍정적인 에너지를 널리 확산시키는 'Vibrant Synergy'의 해",
+                "relationship_advice": "당신 자체가 하나의 빛나는 불꽃이 되어 주변을 밝힙니다. 수많은 만남 속에서 귀인을 만나며 인맥의 폭이 비약적으로 넓어집니다.",
+                "career_luck": "협업 프로젝트에서 최고의 성과를 냅니다. 팀의 분위기 메이커로서 사람들을 결속시키는 당신의 능력이 높게 평가받습니다.",
+                "money": "사람을 통해 정보와 기회가 들어오는 운세입니다. 모임이나 네트워킹 활동에 대한 지출은 미래를 위한 투자가 됩니다.",
+                "health": "활동량이 많아 피로가 쌓이기 쉽습니다. 비타민 섭취와 함께 충분한 휴식 시간을 확보하여 에너지를 보충하세요.",
+                "caution": "모두에게 잘 보이려다 본인의 에너지가 소진될 수 있으니, 거절이 필요한 순간에는 단호해질 필요가 있습니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 75, "HA": 55, "RD": 92, "P": 68, "SD": 70, "C": 90, "ST": 60 },
+                "mechanical_keywords": ["활기찬 에너지", "정서적 촉진자", "동반 성장"],
+                "analysis_summary": "높은 자극추구(NS)와 사회적 민감성(RD)이 결합하여 주변 사람들에게 긍정적인 영향을 미치는 에너자이저입니다. 협력(C) 지표가 매우 높아 팀의 분위기를 조율하고 함께 목표를 달성하는 과정에서 큰 만족을 얻는 스타일입니다."
+                }
+            },
+            {
+                "author": "오경근",
+                "psychological_fortune": {
+                "year_theme": "정교한 전략 위에 성장의 불을 붙이는 '비즈니스 가속화'의 해",
+                "relationship_advice": "공적인 관계에서의 신뢰도가 급상승합니다. 비즈니스 파트너십을 강화하고 새로운 계약을 체결하기에 더없이 좋은 시기입니다.",
+                "career_luck": "목표 지향적 추진력이 화(Fire)의 기운을 받아 가속화됩니다. 리스크를 관리하며 거침없이 영토를 확장해 나가는 형국입니다.",
+                "money": "투자 성과가 실질적인 숫자로 나타납니다. 자산의 증식 속도가 빨라지니 수익 실현과 재투자의 균형을 잘 잡으세요.",
+                "health": "심혈관계 건강과 혈압 관리에 유의하세요. 격렬한 운동보다는 유산소 운동과 체중 관리를 통해 몸의 순환을 돕는 것이 좋습니다.",
+                "caution": "결과 중심적 사고로 인해 과정을 소홀히 하거나 동료의 감정을 다치게 하지 않도록 주의가 필요합니다."
+                },
+                "tci": {
+                "tci_scores": { "NS": 78, "HA": 42, "RD": 58, "P": 85, "SD": 88, "C": 68, "ST": 48 },
+                "mechanical_keywords": ["사업적 직관", "리스크 관리", "목표 지향적 추진"],
+                "analysis_summary": "도전적인 목표를 설정(NS)하고 이를 현실적인 전략으로 관철시키는 힘(SD, P)이 강합니다. 감정에 치우치기보다 데이터와 효율을 중시하며, 낮은 위험회피(HA)를 바탕으로 비즈니스 확장과 성장에 최적화된 심리 역동을 보입니다."
+                }
+            },
+            {
+                "author": "이서연",
+                "psychological_fortune": {
+                "year_theme": "내면의 등불을 밝혀 평온을 유지하는 '지혜로운 관찰'의 해",
+                "relationship_advice": "요란한 관계보다는 침묵 속에서도 편안한 관계를 추구하게 됩니다. 진솔한 기록을 통해 타인과 깊은 내면적 연결을 경험합니다.",
+                "career_luck": "뒤에서 묵묵히 지원하고 기록하는 역할이 주목받습니다. 당신의 통찰력이 담긴 결과물이 조직의 방향타 역할을 하게 될 것입니다.",
+                "money": "큰 욕심을 내지 않아도 필요한 만큼의 풍요가 채워집니다. 소박한 생활 속에서 느끼는 만족감이 금전운을 더 좋게 만듭니다.",
+                "health": "기온 변화와 스트레스에 민감할 수 있습니다. 반신욕이나 족욕을 통해 체온 조절을 돕고 심신의 긴장을 풀어주세요.",
+                "caution": "불안이 엄습할 때는 외부 상황에 반응하기보다 내면의 단단한 자아에 집중하며 폭풍이 지나가길 기다리세요."
+                },
+                "tci": {
+                "tci_scores": { "NS": 42, "HA": 80, "RD": 85, "P": 72, "SD": 68, "C": 82, "ST": 75 },
+                "mechanical_keywords": ["자기 성찰적 글쓰기", "수동적 저항과 수용", "내적 평화"],
+                "analysis_summary": "드러나지 않는 곳에서 묵묵히 자신의 내면을 가꾸는 유형입니다. 높은 위험회피(HA)가 주는 긴장감을 사회적 연대감(C)과 자기초월(ST)로 다스리며, 정서적 깊이가 있는 기록을 통해 삶의 의미를 찾는 신중한 관찰자입니다."
+                }
+            },
+            {
+                "author": "최가온",
+                "psychological_fortune": {
+                "year_theme": "새로운 연결과 변화의 파도를 즐기는 '트렌드 마스터'의 해",
+                "relationship_advice": "어디를 가나 주인공이 되는 해입니다. 다양한 커뮤니티를 넘나들며 새로운 라이프스타일을 전파하는 역할을 맡게 됩니다.",
+                "career_luck": "창의적인 기획이 큰 주목을 받습니다. 호기심을 발산할 수 있는 새로운 분야로의 도전이 성공적인 결과로 이어질 것입니다.",
+                "money": "유행에 민감한 소비 패턴이 나타날 수 있습니다. 충동적인 구매보다는 본인의 전문성을 높이는 교육에 투자하는 것이 길합니다.",
+                "health": "흥분 상태가 지속되어 신경계가 예민해질 수 있습니다. 스마트폰 사용 시간을 줄이고 자연 속에서의 '디지털 디톡스'가 필요합니다.",
+                "caution": "시작은 화려하나 끝이 흐지부지될 수 있으니, 하나라도 확실하게 마무리 짓는 끈기를 발휘해 보세요."
+                },
+                "tci": {
+                "tci_scores": { "NS": 92, "HA": 48, "RD": 82, "P": 65, "SD": 72, "C": 75, "ST": 58 },
+                "mechanical_keywords": ["트렌드 세터", "사교적 확장", "다양한 호기심"],
+                "analysis_summary": "새로운 환경과 사람에 대한 호기심(NS, RD)이 극대화된 프로파일입니다. 변화를 두려워하지 않고 다양한 네트워크를 구축하며 에너지를 얻습니다. 자율성(SD)을 보완하여 산만해질 수 있는 기질적 에너지를 한곳으로 집중시키는 것이 성장의 핵심입니다."
+                }
+            },
+            {
+                "author": "한설희",
+                "psychological_fortune": {
+                "year_theme": "신뢰의 나무에 성취의 열매가 열리는 '헌신적 결실'의 해",
+                "relationship_advice": "당신의 한결같은 성실함이 빛을 발하여 모두가 의지하는 기둥이 됩니다. 가족과 동료 간의 갈등을 중재하는 역할을 하게 됩니다.",
+                "career_luck": "오랜 시간 공들여온 프로젝트가 화(Fire)의 열기에 익어 결실을 봅니다. 책임감 있는 모습이 승진이나 권위 상승으로 이어집니다.",
+                "money": "안정적인 자산 운용이 최고의 성과를 냅니다. 원칙을 지키는 투자가 손실을 막고 장기적인 부를 쌓는 기반이 됩니다.",
+                "health": "책임감 때문에 몸을 혹사할 수 있습니다. 정기적인 건강 검진과 함께 충분한 수면 시간을 확보하는 것이 건강 유지의 비결입니다.",
+                "caution": "지나친 완벽주의가 스스로를 옥죄지 않도록 때로는 '그만하면 됐다'고 스스로를 다독여주세요."
+                },
+                "tci": {
+                "tci_scores": { "NS": 48, "HA": 62, "RD": 88, "P": 80, "SD": 85, "C": 94, "ST": 65 },
+                "mechanical_keywords": ["도덕적 나침반", "이타적 성실함", "안정적 지지자"],
+                "analysis_summary": "사회적 가치와 협력(C)을 무엇보다 중요시하며, 높은 인내력(P)과 자율성(SD)을 바탕으로 공동체의 이익을 위해 헌신합니다. 신중한 태도로 주변을 살피며, 일관된 행동을 통해 타인에게 깊은 신뢰를 주는 성숙한 인격의 소유자입니다."
+                }
+            },
+            {
+                "author": "허성우",
+                "psychological_fortune": {
+                "year_theme": "실리적인 실천력으로 눈에 보이는 성과를 얻는 '실전의 해'",
+                "relationship_advice": "복잡한 사교보다는 실질적인 도움을 주고받는 관계가 형성됩니다. 당신의 무뚝뚝하지만 진심 어린 행동이 신뢰를 쌓습니다.",
+                "career_luck": "말로만 하는 계획보다 결과물로 승부하는 해입니다. 당신의 인내력이 병오년의 빠른 속도를 따라잡아 마침내 목표 지점에 도착합니다.",
+                "money": "부동산이나 실물 자산과 관련된 운세가 좋습니다. 헛된 유혹에 흔들리지 않는 당신의 기질이 자산을 안정적으로 지켜줍니다.",
+                "health": "근골격계 건강에 유의하세요. 무거운 짐을 들거나 과격한 운동 시 부상을 조심하고 근력 강화에 집중하는 것이 좋습니다.",
+                "caution": "효율성만 따지다 정서적인 소통을 놓칠 수 있습니다. 가끔은 가까운 사람들에게 따뜻한 말 한마디를 건네보세요."
+                },
+                "tci": {
+                "tci_scores": { "NS": 70, "HA": 52, "RD": 55, "P": 90, "SD": 82, "C": 58, "ST": 42 },
+                "mechanical_keywords": ["실용적 실천주의", "결과 중심적 사고", "과묵한 인내"],
+                "analysis_summary": "말보다는 결과물로 자신을 증명하는 스타일입니다. 높은 인내력(P)과 적절한 자율성(SD)이 결합하여 어려운 프로젝트를 끝까지 완수해냅니다. 감정적 소통(RD)보다는 명확한 업무 성과와 실리적인 이득을 중시하는 담백한 성격입니다."
+                }
+            }
+        ];
+
+        const tciLabels = {
+            NS: { name: '자극추구', desc: 'Novelty Seeking', color: 'bg-orange-500' },
+            HA: { name: '위험회피', desc: 'Harm Avoidance', color: 'bg-blue-500' },
+            RD: { name: '사회적 민감성', desc: 'Reward Dependence', color: 'bg-rose-500' },
+            P: { name: '인내력', desc: 'Persistence', color: 'bg-emerald-500' },
+            SD: { name: '자율성', desc: 'Self-Directedness', color: 'bg-indigo-500' },
+            C: { name: '연대감', desc: 'Cooperativeness', color: 'bg-teal-500' },
+            ST: { name: '자기초월', desc: 'Self-Transcendence', color: 'bg-purple-500' }
+        };
+
+        const FortuneCard = ({ iconName, title, content, color }) => (
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                    <div className={`p-2 rounded-lg ${color}`}>
+                        <i data-lucide={iconName} className="text-white w-5 h-5"></i>
+                    </div>
+                    <h3 className="font-bold text-slate-800 text-lg">{title}</h3>
+                </div>
+                <p className="text-slate-600 leading-relaxed text-sm md:text-base">{content}</p>
+            </div>
+        );
+
+        const TCIBar = ({ label, score, info }) => (
+            <div className="space-y-1.5">
+                <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
+                    <span className="text-slate-500 flex items-center gap-1">
+                        {info.name} <span className="text-[10px] font-normal opacity-60">({info.desc})</span>
+                    </span>
+                    <span className="text-slate-900">{score}</span>
+                </div>
+                <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className={`h-full ${info.color} transition-all duration-1000 ease-out`} style={{ width: `${score}%` }}></div>
+                </div>
+            </div>
+        );
+
+        const App = () => {
+            const [selectedAuthor, setSelectedAuthor] = useState(fortuneData[0].author);
+
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [selectedAuthor]);
+
+            const currentFortune = useMemo(() => 
+                fortuneData.find(f => f.author === selectedAuthor), 
+                [selectedAuthor]
+            );
+
+            const formatYearTheme = (theme) => {
+                if (!theme) return "";
+                return theme.replace('는 ', '는\n');
+            };
+
+            if (!currentFortune) return null;
+
+            return (
+                <div className="min-h-screen pb-20">
+                    <header className="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+                        <div className="max-w-5xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div className="flex items-center gap-2">
+                                <i data-lucide="flame" className="text-orange-600 w-7 h-7"></i>
+                                <h1 className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-red-600">
+                                    내가 작성한 글로 점치는 2026
+                                </h1>
+                            </div>
+                            
+                            <div className="relative">
+                                <select
+                                    value={selectedAuthor}
+                                    onChange={(e) => setSelectedAuthor(e.target.value)}
+                                    className="pl-4 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl appearance-none focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all font-medium text-slate-700 w-full md:w-64"
+                                >
+                                    {fortuneData.map((f) => (
+                                        <option key={f.author} value={f.author}>{f.author} 님</option>
+                                    ))}
+                                </select>
+                                <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none text-slate-400">
+                                    <i data-lucide="chevron-down" className="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="max-w-5xl mx-auto px-6 mt-8">
+                        <div className="space-y-8">
+                            <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 md:p-12 text-white shadow-xl">
+                                <div className="absolute top-0 right-0 p-4 opacity-10">
+                                    <i data-lucide="flame" style={{width: '200px', height: '200px'}}></i>
+                                </div>
+                                <div className="relative z-10">
+                                    <span className="inline-block px-4 py-1 rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-400 text-sm font-bold mb-4 uppercase tracking-wider">
+                                        2026 Year Theme
+                                    </span>
+                                    {/* h3 크기를 text-xl md:text-3xl로 줄였습니다 */}
+                                    <h3 className="text-xl md:text-3xl font-black mb-4 leading-relaxed whitespace-pre-line">
+                                        {formatYearTheme(currentFortune.psychological_fortune.year_theme)}
+                                    </h3>
+                                    <div className="w-16 h-1 bg-orange-500 rounded-full"></div>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <FortuneCard iconName="heart" title="관계운 조언" content={currentFortune.psychological_fortune.relationship_advice} color="bg-rose-500" />
+                                <FortuneCard iconName="briefcase" title="직업 / 업무운" content={currentFortune.psychological_fortune.career_luck} color="bg-blue-600" />
+                                <FortuneCard iconName="wallet" title="재물운" content={currentFortune.psychological_fortune.money} color="bg-emerald-500" />
+                                <FortuneCard iconName="activity" title="건강운" content={currentFortune.psychological_fortune.health} color="bg-violet-500" />
+                            </div>
+
+                            <div className="bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-2xl flex items-start gap-4">
+                                <i data-lucide="alert-triangle" className="text-amber-500 w-6 h-6 shrink-0 mt-1"></i>
+                                <div>
+                                    <h4 className="font-bold text-amber-900 text-lg mb-1">주의사항</h4>
+                                    <p className="text-amber-800/80 text-sm md:text-base">{currentFortune.psychological_fortune.caution}</p>
+                                </div>
+                            </div>
+
+                            <section className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+                                <div className="p-1 border-b border-slate-50 bg-slate-50/50 flex items-center gap-2 px-6 py-3">
+                                    <i data-lucide="bar-chart-3" className="text-slate-400 w-4 h-4"></i>
+                                    <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">TCI Mechanical Analysis</span>
+                                </div>
+                                <div className="grid grid-cols-1 lg:grid-cols-2">
+                                    <div className="p-8 border-b lg:border-b-0 lg:border-r border-slate-100">
+                                        <h3 className="text-lg font-bold text-slate-800 mb-6">기질 및 성격 지표</h3>
+                                        <div className="space-y-5">
+                                            <div className="space-y-4">
+                                                <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em]">Temperament</p>
+                                                {['NS', 'HA', 'RD', 'P'].map(key => <TCIBar key={key} label={key} score={currentFortune.tci.tci_scores[key]} info={tciLabels[key]} />)}
+                                            </div>
+                                            <div className="pt-4 space-y-4 border-t border-slate-50">
+                                                <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em]">Character</p>
+                                                {['SD', 'C', 'ST'].map(key => <TCIBar key={key} label={key} score={currentFortune.tci.tci_scores[key]} info={tciLabels[key]} />)}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="p-8 flex flex-col justify-between bg-slate-50/30">
+                                        <div>
+                                            <h3 className="text-lg font-bold text-slate-800 mb-4">심리 역학 키워드</h3>
+                                            <div className="flex flex-wrap gap-2 mb-8">
+                                                {currentFortune.tci.mechanical_keywords.map((keyword, idx) => (
+                                                    <span key={idx} className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 shadow-sm">#{keyword}</span>
+                                                ))}
+                                            </div>
+                                            <div className="relative bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                                                <h4 className="text-sm font-bold text-slate-400 mb-3 uppercase tracking-tighter">Analysis Summary</h4>
+                                                <p className="text-slate-700 leading-relaxed italic text-sm md:text-base">"{currentFortune.tci.analysis_summary}"</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <footer className="text-center text-slate-400 text-[11px] mt-12 py-8 border-t border-slate-200">
+                                <p>© 내가 작성한 글로 점치는 2026 가이드</p>
+                                <p>본 리포트는 TCI 기질 및 성격 지표를 기반으로 한 개인별 맞춤 분석 결과입니다.</p>
+                                <p className="mt-2 text-slate-300">generated by yon</p>
+                            </footer>
+                        </div>
+                    </main>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
